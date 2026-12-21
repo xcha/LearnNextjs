@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,7 +22,11 @@ export function TaskItem({
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base">{task.title}</CardTitle>
+        <CardTitle className="text-base">
+          <Link href={`/tasks/${task.id}`} className="hover:underline">
+            {task.title}
+          </Link>
+        </CardTitle>
         <CardDescription>
           创建于 {new Date(task.createdAt).toLocaleDateString("zh-CN")}
         </CardDescription>
