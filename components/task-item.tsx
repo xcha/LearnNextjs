@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { deleteTaskAction, toggleTaskAction } from "@/app/actions";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,15 +11,7 @@ import {
 } from "@/components/ui/card";
 import type { Task } from "@/lib/types";
 
-export function TaskItem({
-  task,
-  onToggle,
-  onRemove,
-}: {
-  task: Task;
-  onToggle?: (id: string) => void;
-  onRemove?: (id: string) => void;
-}) {
+export function TaskItem({ task }: { task: Task }) {
   return (
     <Card>
       <CardHeader>
@@ -35,22 +28,18 @@ export function TaskItem({
         <Badge variant={task.done ? "default" : "secondary"}>
           {task.done ? "已完成" : "待办"}
         </Badge>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={() => onToggle?.(task.id)}
-        >
-          {task.done ? "标记未完成" : "标记完成"}
-        </Button>
-        <Button
-          type="button"
-          variant="destructive"
-          size="sm"
-          onClick={() => onRemove?.(task.id)}
-        >
-          删除
-        </Button>
+        <form action={toggleTaskAction}>
+          <input type="hidden" name="id" value={task.id} />
+          <Button type="submit" variant="outline" size="sm">
+            {task.done ? "标记未完成" : "标记完成"}
+          </Button>
+        </form>
+        <form action={deleteTaskAction}>
+          <input type="hidden" name="id" value={task.id} />
+          <Button type="submit" variant="destructive" size="sm">
+            删除
+          </Button>
+        </form>
       </CardFooter>
     </Card>
   );

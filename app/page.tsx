@@ -14,7 +14,7 @@ export default async function Home() {
       <p className="mt-2 mb-8 text-muted-foreground">
         数据来自 data/tasks.json，由服务端读取。
       </p>
-      <TaskBoard initialTasks={tasks} />
+      <TaskBoard tasks={tasks} />
     </main>
   );
 }
