@@ -1,7 +1,15 @@
 import { TaskItem } from "@/components/task-item";
 import type { Task } from "@/lib/types";
 
-export function TaskList({ tasks }: { tasks: Task[] }) {
+export function TaskList({
+  tasks,
+  onToggle,
+  onRemove,
+}: {
+  tasks: Task[];
+  onToggle?: (id: string) => void;
+  onRemove?: (id: string) => void;
+}) {
   if (tasks.length === 0) {
     return (
       <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
@@ -14,7 +22,7 @@ export function TaskList({ tasks }: { tasks: Task[] }) {
     <ul className="space-y-3">
       {tasks.map((task) => (
         <li key={task.id}>
-          <TaskItem task={task} />
+          <TaskItem task={task} onToggle={onToggle} onRemove={onRemove} />
         </li>
       ))}
     </ul>

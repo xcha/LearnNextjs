@@ -1,23 +1,52 @@
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import type { Task } from "@/lib/types";
 
-export function TaskItem({ task }: { task: Task }) {
+export function TaskItem({
+  task,
+  onToggle,
+  onRemove,
+}: {
+  task: Task;
+  onToggle?: (id: string) => void;
+  onRemove?: (id: string) => void;
+}) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center justify-between gap-3 text-base">
-          <span>{task.title}</span>
-          <Badge variant={task.done ? "default" : "secondary"}>
-            {task.done ? "已完成" : "待办"}
-          </Badge>
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <p className="text-sm text-muted-foreground">
+        <CardTitle className="text-base">{task.title}</CardTitle>
+        <CardDescription>
           创建于 {new Date(task.createdAt).toLocaleDateString("zh-CN")}
-        </p>
-      </CardContent>
+        </CardDescription>
+      </CardHeader>
+      <CardFooter className="flex flex-wrap items-center gap-2">
+        <Badge variant={task.done ? "default" : "secondary"}>
+          {task.done ? "已完成" : "待办"}
+        </Badge>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => onToggle?.(task.id)}
+        >
+          {task.done ? "标记未完成" : "标记完成"}
+        </Button>
+        <Button
+          type="button"
+          variant="destructive"
+          size="sm"
+          onClick={() => onRemove?.(task.id)}
+        >
+          删除
+        </Button>
+      </CardFooter>
     </Card>
   );
 }
