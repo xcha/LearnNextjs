@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
-import { sampleTasks } from "@/lib/sample-tasks";
+import { getTasks } from "@/lib/tasks";
 export const instant = false;
 export default async function TaskDetailPage({
   params,
@@ -9,7 +9,8 @@ export default async function TaskDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const task = sampleTasks.find((item) => item.id === id);
+  const tasks = await getTasks();
+  const task = tasks.find((item) => item.id === id);
 
   if (!task) {
     notFound();
